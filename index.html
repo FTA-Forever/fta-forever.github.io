@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FTA Forever</title>
+  <meta name="description" content="FTA Forever — Fluxer, TikTok & Instagram.">
+  <meta name="theme-color" content="#151620">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='%231b1d29' stroke='%232e3244'/%3E%3Cpath d='M4.8 24L13.1 8H18.6L10.2 24Z' fill='%23f3f4f8'/%3E%3Cpath d='M15.4 24L21.6 11.8H27.2L21 24Z' fill='%23cfa8ff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-window: #151620;
+      --bg-card: #1a1c28;
+      --bg-control: #13141e;
+      --bg-hover: #242236;
+      --border: #242636;
+      --accent: #cfa8ff;
+      --accent-border: rgba(207, 168, 255, 0.45);
+      --text-hi: #f3f4f8;
+      --text-mid: #c5c8d9;
+      --text-dim: #797f98;
+      --fluxer-bg: #4641d9;
+      --fluxer-hover: #5651e8;
+      --fluxer-border: #6c68f0;
+      --fluxer-text: #e6e8ff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-window);
+      color: var(--text-hi);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      background-color: var(--bg-window);
+      background-image:
+        radial-gradient(640px 380px at 50% 24%, rgba(207, 168, 255, 0.11), transparent 70%),
+        linear-gradient(180deg, rgba(21, 22, 32, 0.56) 0%, rgba(21, 22, 32, 0.88) 62%, rgba(21, 22, 32, 0.96) 100%),
+        url("bg.webp");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .emblem {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: rgba(18, 19, 28, 0.86);
+      border: 1px solid var(--accent-border);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    h1 {
+      margin-top: 4px;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-hi);
+    }
+
+    .bio {
+      font-size: 13.5px;
+      color: var(--text-mid);
+      opacity: 0.82;
+    }
+
+    .links {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Highlighted Fluxer link (launcher style + wave icon) */
+    .btn-fluxer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      background: rgba(70, 65, 217, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--fluxer-border);
+      color: #ffffff;
+      box-shadow:
+        0 14px 36px rgba(70, 65, 217, 0.36),
+        0 0 0 1px rgba(255, 255, 255, 0.10) inset;
+      transition: background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-fluxer:hover {
+      background: var(--fluxer-hover);
+      transform: translateY(-2px);
+      box-shadow:
+        0 18px 42px rgba(70, 65, 217, 0.48),
+        0 0 0 1px rgba(255, 255, 255, 0.16) inset;
+    }
+
+    .btn-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .fluxer-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .fluxer-sub {
+      font-size: 12.5px;
+      color: var(--fluxer-text);
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    /* Standard Linktree-like dark glass buttons matching launcher cards */
+    .btn-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      background: rgba(26, 28, 40, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      color: var(--text-hi);
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn-card:hover {
+      background: rgba(36, 34, 54, 0.92);
+      border-color: var(--accent-border);
+      transform: translateY(-1px);
+    }
+
+    .ico-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(19, 20, 30, 0.85);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--text-mid);
+      flex-shrink: 0;
+    }
+
+    .btn-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-hi);
+    }
+
+    .btn-handle {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 1px;
+    }
+
+    .chev {
+      color: var(--text-dim);
+      flex-shrink: 0;
+    }
+
+    .btn-fluxer .chev {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .foot {
+      font-size: 11.5px;
+      color: rgba(121, 127, 152, 0.65);
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="profile">
+      <div class="emblem" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 20 20" fill="none">
+          <polygon points="3.5,16 8.4,4 11,4 6.1,16" fill="#F3F4F8"/>
+          <polygon points="10,16 13.8,6.8 16.4,6.8 12.6,16" fill="#CFA8FF"/>
+        </svg>
+      </div>
+      <h1>FTA Forever</h1>
+      <p class="bio">Custom DX12 Runtime · Devlogs &amp; Builds</p>
+    </div>
+
+    <div class="links">
+      <a class="btn-fluxer" href="https://fluxer.gg/j42GthUc" rel="noopener noreferrer">
+        <div class="btn-left">
+          <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="11" fill="#E6E8FF"/>
+            <path d="M5.8 9.4 Q 8.9 7.8, 12 9.4 T 18.2 9.4" fill="none" stroke="#4641D9" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M5.8 14.6 Q 8.9 13.0, 12 14.6 T 18.2 14.6" fill="none" stroke="#4641D9" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div class="fluxer-title">Join Fluxer</div>
+            <div class="fluxer-sub">Community, devlogs &amp; test builds</div>
+          </div>
+        </div>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="7 7 17 7 17 17"></polyline>
+        </svg>
+      </a>
+
+      <a class="btn-card" href="https://www.tiktok.com/@fta_forever" rel="noopener noreferrer">
+        <div class="btn-left">
+          <div class="ico-box" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.86 4.44A6.28 6.28 0 0 0 15.82 15.7V8.81a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.24z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="btn-name">TikTok</div>
+            <div class="btn-handle">@fta_forever</div>
+          </div>
+        </div>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+
+      <a class="btn-card" href="https://www.instagram.com/ftaforever_team/" rel="noopener noreferrer">
+        <div class="btn-left">
+          <div class="ico-box" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </div>
+          <div>
+            <div class="btn-name">Instagram</div>
+            <div class="btn-handle">@ftaforever_team</div>
+          </div>
+        </div>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+    </div>
+
+    <div class="foot">by FTA_Team</div>
+  </main>
+</body>
+</html>
